@@ -277,16 +277,16 @@ export const MakinTahuEp04JuiceJacking: React.FC<{ readonly assetScale?: number 
 
       {/* ================= LAYER 1: DUCKED AMBIENT RHYTHM BEDS ================= */}
       <Sequence from={0} durationInFrames={768}>
-        <Audio src={staticFile("ep04/sfx/1047-percussion-tick-tock-timer.mp3")} volume={0.055} loop />
+        <Audio src={staticFile("ep04/sfx/1047-percussion-tick-tock-timer.mp3")} volume={0.045} loop />
       </Sequence>
       <Sequence from={770} durationInFrames={522}>
-        <Audio src={staticFile("ep04/sfx/559-horror-deep-drum-heartbeat.mp3")} volume={0.065} loop />
+        <Audio src={staticFile("ep04/sfx/559-horror-deep-drum-heartbeat.mp3")} volume={0.05} loop />
       </Sequence>
       <Sequence from={1297} durationInFrames={404}>
-        <Audio src={staticFile("ep04/sfx/1047-percussion-tick-tock-timer.mp3")} volume={0.05} loop />
+        <Audio src={staticFile("ep04/sfx/1047-percussion-tick-tock-timer.mp3")} volume={0.04} loop />
       </Sequence>
       <Sequence from={1702} durationInFrames={202}>
-        <Audio src={staticFile("ep04/sfx/1047-percussion-tick-tock-timer.mp3")} volume={0.045} loop />
+        <Audio src={staticFile("ep04/sfx/1047-percussion-tick-tock-timer.mp3")} volume={0.04} loop />
       </Sequence>
 
       {/* ================= LAYER 2 & 3: VO-SYNCED FOLEY & ACCENTS ================= */}
@@ -300,7 +300,7 @@ export const MakinTahuEp04JuiceJacking: React.FC<{ readonly assetScale?: number 
         <Audio src={staticFile("ep04/sfx/1097-turning-the-newspaper-big-page.mp3")} volume={0.2} />
       </Sequence>
       <Sequence from={237} durationInFrames={20}>
-        <Audio src={staticFile("ep04/sfx/myinstants_record_scratch.mp3")} volume={0.22} />
+        <Audio src={staticFile("ep04/sfx/myinstants_record_scratch.mp3")} volume={0.18} />
       </Sequence>
       <Sequence from={281} durationInFrames={28}>
         <Audio src={staticFile("ep04/sfx/1097-turning-the-newspaper-big-page.mp3")} volume={0.2} />
@@ -312,7 +312,7 @@ export const MakinTahuEp04JuiceJacking: React.FC<{ readonly assetScale?: number 
         <Audio src={staticFile("ep04/sfx/2365-electric-pop.mp3")} volume={0.2} />
       </Sequence>
       <Sequence from={618} durationInFrames={30}>
-        <Audio src={staticFile("ep04/sfx/1520-metallic-impact-with-whip.mp3")} volume={0.2} />
+        <Audio src={staticFile("ep04/sfx/1520-metallic-impact-with-whip.mp3")} volume={0.13} />
       </Sequence>
       <Sequence from={707} durationInFrames={30}>
         <Audio src={staticFile("ep04/sfx/2942-system-break.mp3")} volume={0.2} />
@@ -330,13 +330,13 @@ export const MakinTahuEp04JuiceJacking: React.FC<{ readonly assetScale?: number 
         <Audio src={staticFile("ep04/sfx/1113-mouse-click-close.mp3")} volume={0.24} />
       </Sequence>
       <Sequence from={1120} durationInFrames={36}>
-        <Audio src={staticFile("ep04/sfx/myinstants_vine_boom.mp3")} volume={0.24} />
+        <Audio src={staticFile("ep04/sfx/myinstants_vine_boom.mp3")} volume={0.16} />
       </Sequence>
       <Sequence from={1195} durationInFrames={20}>
         <Audio src={staticFile("ep04/sfx/3005-explainer-video-pops-whoosh-light-pop.mp3")} volume={0.18} />
       </Sequence>
       <Sequence from={1297} durationInFrames={30}>
-        <Audio src={staticFile("ep04/sfx/2295-pulsating-bass-transition.mp3")} volume={0.2} />
+        <Audio src={staticFile("ep04/sfx/2295-pulsating-bass-transition.mp3")} volume={0.13} />
       </Sequence>
       <Sequence from={1346} durationInFrames={22}>
         <Audio src={staticFile("ep04/sfx/221-positive-interface-beep.mp3")} volume={0.2} />

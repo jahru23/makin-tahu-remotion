@@ -63,6 +63,33 @@ jobs:
             --timeout=90000 \
             --props='{"assetScale":${{ inputs.asset_scale }}}'
 
+      # Master mix ke target VO yang sama (-15 LUFS, TP -1.5 dB):
+      # VO sendiri di -1.5 dBTP, jadi SFX/bed yang menumpuk bisa clipping di mix.
+      # Dua-pass loudnorm (resep sama dengan process_vo.py) menjamin peak < -1.0 dB.
+      - name: Master audio (loudnorm -15 LUFS / TP -1.5 dB)
+        run: |
+          python3 - <<'PYEOF'
+          import subprocess, json, re, sys
+          inp = "out/${{ inputs.output_name }}"
+          tmp = inp + ".premaster.mp4"
+          p1 = subprocess.run(["ffmpeg", "-y", "-i", inp, "-vn", "-af",
+              "loudnorm=I=-15:TP=-1.5:LRA=9:print_format=json", "-f", "null", "-"],
+              capture_output=True, text=True)
+          m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", p1.stderr, re.S)
+          if not m:
+              sys.exit("loudnorm measure failed:\n" + p1.stderr[-2000:])
+          st = json.loads(m.group(0))
+          ln = ("loudnorm=I=-15:TP=-1.5:LRA=9:linear=true:"
+                f"measured_I={st['input_i']}:measured_LRA={st['input_lra']}:"
+                f"measured_TP={st['input_tp']}:measured_thresh={st['input_thresh']}:"
+                f"offset={st['target_offset']}")
+          subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", inp, "-c:v", "copy",
+              "-af", ln, "-c:a", "aac", "-b:a", "192k", "-ar", "48000", tmp], check=True)
+          subprocess.run(["mv", tmp, inp], check=True)
+          print("mastered:", inp)
+          print(st)
+          PYEOF
+
       - name: Upload MP4 artifact
         uses: actions/upload-artifact@v4
         with:
