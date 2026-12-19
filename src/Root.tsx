@@ -1,9 +1,36 @@
-import { MyComposition } from "./Composition";
+import React from "react";
+import { Composition } from "remotion";
+import { MakinTahuDemoV3 } from "./compositions/MakinTahuDemoV3";
+import { MakinTahuDemoV4DeBeers } from "./compositions/MakinTahuDemoV4DeBeers";
+import { MakinTahuEp03DeBeers } from "./compositions/MakinTahuEp03DeBeers";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <MyComposition />
+      <Composition
+        id="MakinTahuEp03DeBeers"
+        component={MakinTahuEp03DeBeers}
+        durationInFrames={2115}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="MakinTahuDemoV3"
+        component={MakinTahuDemoV3}
+        durationInFrames={300}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="MakinTahuDemoV4DeBeers"
+        component={MakinTahuDemoV4DeBeers}
+        durationInFrames={450}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
     </>
   );
 };

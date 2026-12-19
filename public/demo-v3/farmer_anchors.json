@@ -1,0 +1,32 @@
+{
+  "down": {
+    "width": 1280,
+    "height": 2100,
+    "headCx": 833,
+    "headCy": 608,
+    "headScale": 0.365,
+    "headRot": 11.0,
+    "footY": 1980,
+    "bootCx": 560
+  },
+  "mid": {
+    "width": 1280,
+    "height": 2100,
+    "headCx": 817,
+    "headCy": 598,
+    "headScale": 0.36,
+    "headRot": 10.0,
+    "footY": 1980,
+    "bootCx": 560
+  },
+  "up": {
+    "width": 1280,
+    "height": 2100,
+    "headCx": 768,
+    "headCy": 640,
+    "headScale": 0.335,
+    "headRot": 5.0,
+    "footY": 1980,
+    "bootCx": 560
+  }
+}

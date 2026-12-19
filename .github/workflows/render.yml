@@ -1,0 +1,72 @@
+name: Render Makin Tahu
+
+# Manual trigger only — tidak ada render otomatis dari push.
+# Render final memakai aset full 4x (assetScale=1); tier preview 2x (0.5)
+# hanya untuk draft cepat. Output final tetap 1080x1920 sesuai standar channel.
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: Composition ID
+        required: true
+        default: MakinTahuEp04JuiceJacking
+        type: choice
+        options:
+          - MakinTahuEp04JuiceJacking
+          - MakinTahuEp03DeBeers
+      asset_scale:
+        description: "assetScale: 1 = full 4x (render final), 0.5 = preview 2x"
+        required: true
+        default: "1"
+        type: choice
+        options:
+          - "1"
+          - "0.5"
+      output_name:
+        description: Nama file MP4 hasil (tanpa path)
+        required: true
+        default: ep04_juice_jacking.mp4
+        type: string
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      # Chrome Headless Shell diunduh otomatis oleh Remotion saat render pertama.
+      - name: Render
+        run: |
+          npx remotion render "${{ inputs.composition }}" "out/${{ inputs.output_name }}" \
+            --codec=h264 \
+            --crf=18 \
+            --pixel-format=yuv420p \
+            --audio-codec=aac \
+            --audio-bitrate=192k \
+            --jpeg-quality=95 \
+            --gl=swangle \
+            --concurrency=2 \
+            --timeout=90000 \
+            --props='{"assetScale":${{ inputs.asset_scale }}}'
+
+      - name: Upload MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.output_name }}
+          path: out/${{ inputs.output_name }}
+          retention-days: 14
+          if-no-files-found: error
