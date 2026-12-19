@@ -68,6 +68,7 @@ jobs:
       # Dua-pass loudnorm (resep sama dengan process_vo.py) menjamin peak < -1.0 dB.
       - name: Master audio (loudnorm -15 LUFS / TP -1.5 dB)
         run: |
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           python3 - <<'PYEOF'
           import subprocess, json, re, sys
           inp = "out/${{ inputs.output_name }}"
