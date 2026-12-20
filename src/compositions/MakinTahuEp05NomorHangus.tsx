@@ -138,7 +138,9 @@ const CAMERA_KEYFRAMES: readonly CameraKeyframe[] = [
   { frame: segF1(6), x: 2700, y: 1100, zoom: 1.04, rotate: 0.0, easing: Easing.inOut(Easing.sin) },
   // Whip -> S3 risiko (kartu Telkomsel macro)
   { frame: F.risk, x: 3580, y: 1100, zoom: 0.78, rotate: -3.8, easing: Easing.in(Easing.quad) },
-  { frame: F.risk + 11, x: 4440, y: 1095, zoom: 1.02, rotate: 0.3, easing: Easing.out(Easing.cubic) },
+  { frame: F.risk + 11, x: 4440, y: 1095, zoom: 1.09, rotate: 0.3, easing: Easing.out(Easing.cubic) },
+  { frame: F.risk + 14, x: 4440, y: 1095, zoom: 1.09, rotate: 0.3, easing: Easing.linear },
+  { frame: F.risk + 24, x: 4440, y: 1095, zoom: 1.02, rotate: 0.3, easing: Easing.inOut(Easing.sin) },
   // Macro push ke baris "kehilangan akses" pada kartu (seg10)
   { frame: F.kehilangan, x: 4620, y: 1180, zoom: 1.38, rotate: -0.6, easing: Easing.inOut(Easing.cubic) },
   { frame: segF1(10), x: 4600, y: 1170, zoom: 1.34, rotate: -0.4, easing: Easing.inOut(Easing.sin) },
@@ -153,7 +155,8 @@ const CAMERA_KEYFRAMES: readonly CameraKeyframe[] = [
   { frame: segF1(14), x: 4450, y: 3200, zoom: 1.06, rotate: 0.0, easing: Easing.inOut(Easing.sin) },
   // Whip balik ke S1 untuk ending loop
   { frame: F.loop, x: 2600, y: 2100, zoom: 0.72, rotate: -4.2, easing: Easing.in(Easing.quad) },
-  { frame: F.loop + 12, x: 900, y: 1100, zoom: 1.04, rotate: -0.3, easing: Easing.out(Easing.cubic) },
+  { frame: F.loop + 6, x: 1500, y: 1450, zoom: 1.75, rotate: 1.2, easing: Easing.in(Easing.cubic) },
+  { frame: F.loop + 13, x: 900, y: 1100, zoom: 1.04, rotate: -0.3, easing: Easing.out(Easing.cubic) },
   { frame: EP05_DURATION - 1, x: 900, y: 1100, zoom: 1.05, rotate: 0.0, easing: Easing.inOut(Easing.sin) },
 ];
 
@@ -331,7 +334,54 @@ const KineticSubtitle: React.FC = () => {
   );
 };
 
-const FLASH_FRAMES: readonly number[] = [F.siklus + 11, F.risk + 11, F.solusi + 11, F.loop + 12];
+const GlitchCut: React.FC = () => {
+  const frame = useCurrentFrame();
+  const d = frame - segF0(11);
+  if (d < 0 || d > 6) return null;
+  const rnd = (n: number) => {
+    const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+    return x - Math.floor(x);
+  };
+  const colors = ["#00E5FF", "#FF2D78", "#050607", "#FFFDF4"];
+  return (
+    <AbsoluteFill style={{ overflow: "hidden", pointerEvents: "none" }}>
+      <div style={{ position: "absolute", inset: 0, backgroundColor: "#FFFDF4", opacity: d % 2 === 0 ? 0.16 : 0.05 }} />
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <div
+          key={i}
+          style={{
+            position: "absolute",
+            left: 0,
+            width: 1080,
+            top: rnd(frame * 7 + i * 13) * 1700,
+            height: 8 + rnd(frame * 3 + i * 29) * 70,
+            backgroundColor: colors[i % colors.length],
+            opacity: 0.25 + rnd(frame + i * 41) * 0.4,
+          }}
+        />
+      ))}
+      <div style={{ position: "absolute", left: 0, top: 0, width: 10, height: 1920, backgroundColor: "#00E5FF", opacity: 0.45 }} />
+      <div style={{ position: "absolute", right: 0, top: 0, width: 10, height: 1920, backgroundColor: "#FF2D78", opacity: 0.45 }} />
+    </AbsoluteFill>
+  );
+};
+
+const Letterbox: React.FC = () => {
+  const frame = useCurrentFrame();
+  const clamp01 = { extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const };
+  const close = interpolate(frame, [segF0(10), segF0(10) + 13], [0, 170], clamp01);
+  const open = interpolate(frame, [segF0(11) + 2, segF0(11) + 14], [0, 170], clamp01);
+  const h = Math.max(0, close - open);
+  if (h <= 0) return null;
+  return (
+    <>
+      <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: h, backgroundColor: "#050607" }} />
+      <div style={{ position: "absolute", left: 0, bottom: 0, width: 1080, height: h, backgroundColor: "#050607" }} />
+    </>
+  );
+};
+
+const FLASH_FRAMES: readonly number[] = [F.siklus + 11, F.risk + 11, F.solusi + 11, F.loop + 13];
 
 const WhipFlash: React.FC = () => {
   const frame = useCurrentFrame();
@@ -468,6 +518,9 @@ export const MakinTahuEp05NomorHangus: React.FC<{ readonly assetScale?: number }
       <Sequence from={segF0(11) - 10} durationInFrames={12}>
         <Audio src={staticFile("ep05/sfx/790-cinematic-trailer-riser.mp3")} volume={0.13} />
       </Sequence>
+      <Sequence from={segF0(11)} durationInFrames={8}>
+        <Audio src={staticFile("ep05/sfx/1022-cinematic-sci-fi-glitch.mp3")} volume={0.13} />
+      </Sequence>
       <Sequence from={segF0(11)} durationInFrames={22}>
         <Audio src={staticFile("ep05/sfx/1359-marimba-ringtone.mp3")} volume={0.13} />
       </Sequence>
@@ -491,6 +544,9 @@ export const MakinTahuEp05NomorHangus: React.FC<{ readonly assetScale?: number }
       </Sequence>
       <Sequence from={F.loop} durationInFrames={24}>
         <Audio src={staticFile("ep05/sfx/1088-tape-rewind-cinematic-transition.mp3")} volume={0.17} />
+      </Sequence>
+      <Sequence from={F.loop + 2} durationInFrames={16}>
+        <Audio src={staticFile("ep05/sfx/1465-vacuum-swoosh-transition.mp3")} volume={0.14} />
       </Sequence>
       <Sequence from={F.loop + 12} durationInFrames={18}>
         <Audio src={staticFile("ep05/sfx/2908-movie-trailer-epic-impact.mp3")} volume={0.16} />
@@ -715,6 +771,8 @@ export const MakinTahuEp05NomorHangus: React.FC<{ readonly assetScale?: number }
           pointerEvents: "none",
         }}
       />
+      <Letterbox />
+      <GlitchCut />
       <WhipFlash />
       <KineticSubtitle />
     </AbsoluteFill>
