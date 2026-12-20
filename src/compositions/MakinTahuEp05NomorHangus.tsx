@@ -380,37 +380,79 @@ export const MakinTahuEp05NomorHangus: React.FC<{ readonly assetScale?: number }
         <Audio src={staticFile("ep05/vo/ep05_vo_clean.wav")} volume={1.0} />
       </Sequence>
       <Sequence from={0} durationInFrames={EP05_DURATION}>
-        <Audio src={staticFile("ep05/sfx/1047-percussion-tick-tock-timer.mp3")} volume={0.09} loop />
+        <Audio src={staticFile("ep05/sfx/1047-percussion-tick-tock-timer.mp3")} volume={0.07} loop />
+      </Sequence>
+      <Sequence from={segF0(1)} durationInFrames={12}>
+        <Audio src={staticFile("ep05/sfx/2365-electric-pop.mp3")} volume={0.12} />
+      </Sequence>
+      <Sequence from={segF0(2)} durationInFrames={12}>
+        <Audio src={staticFile("ep05/sfx/1116-single-classic-click.mp3")} volume={0.12} />
       </Sequence>
       <Sequence from={F.hostStop} durationInFrames={20}>
-        <Audio src={staticFile("ep05/sfx/myinstants_record_scratch.mp3")} volume={0.18} />
+        <Audio src={staticFile("ep05/sfx/myinstants_record_scratch.mp3")} volume={0.16} />
       </Sequence>
-      <Sequence from={F.siklus} durationInFrames={30}>
-        <Audio src={staticFile("ep05/sfx/1144-short-space-stutter-intro-riser.mp3")} volume={0.16} />
+      <Sequence from={F.hostStop} durationInFrames={38}>
+        <Audio src={staticFile("ep05/sfx/559-horror-deep-drum-heartbeat.mp3")} volume={0.1} />
       </Sequence>
-      <Sequence from={segF0(5)} durationInFrames={16}>
-        <Audio src={staticFile("ep05/sfx/3005-explainer-video-pops-whoosh-light-pop.mp3")} volume={0.14} />
+      <Sequence from={F.siklus} durationInFrames={24}>
+        <Audio src={staticFile("ep05/sfx/1465-vacuum-swoosh-transition.mp3")} volume={0.14} />
       </Sequence>
-      <Sequence from={segF0(5) + 30} durationInFrames={16}>
-        <Audio src={staticFile("ep05/sfx/3005-explainer-video-pops-whoosh-light-pop.mp3")} volume={0.14} />
+      <Sequence from={F.siklus + 11} durationInFrames={12}>
+        <Audio src={staticFile("ep05/sfx/2070-light-impact-on-the-ground.mp3")} volume={0.1} />
       </Sequence>
-      <Sequence from={segF0(6)} durationInFrames={16}>
-        <Audio src={staticFile("ep05/sfx/221-positive-interface-beep.mp3")} volume={0.15} />
+      <Sequence from={segF0(5)} durationInFrames={14}>
+        <Audio src={staticFile("ep05/sfx/3005-explainer-video-pops-whoosh-light-pop.mp3")} volume={0.12} />
       </Sequence>
-      <Sequence from={F.risk} durationInFrames={30}>
-        <Audio src={staticFile("ep05/sfx/1520-metallic-impact-with-whip.mp3")} volume={0.13} />
+      <Sequence from={segF0(5) + 39} durationInFrames={14}>
+        <Audio src={staticFile("ep05/sfx/1110-click-error.mp3")} volume={0.12} />
       </Sequence>
-      <Sequence from={F.pinjol} durationInFrames={14}>
-        <Audio src={staticFile("ep05/sfx/1113-mouse-click-close.mp3")} volume={0.18} />
+      <Sequence from={segF0(5) + 75} durationInFrames={18}>
+        <Audio src={staticFile("ep05/sfx/2942-system-break.mp3")} volume={0.13} />
       </Sequence>
-      <Sequence from={F.cabut} durationInFrames={16}>
-        <Audio src={staticFile("ep05/sfx/3005-explainer-video-pops-whoosh-light-pop.mp3")} volume={0.15} />
+      <Sequence from={segF0(6)} durationInFrames={20}>
+        <Audio src={staticFile("ep05/sfx/myinstants_cha_ching.mp3")} volume={0.12} />
       </Sequence>
-      <Sequence from={F.jagaAktif} durationInFrames={16}>
-        <Audio src={staticFile("ep05/sfx/221-positive-interface-beep.mp3")} volume={0.15} />
+      <Sequence from={segF0(6) + 114} durationInFrames={12}>
+        <Audio src={staticFile("ep05/sfx/221-positive-interface-beep.mp3")} volume={0.12} />
       </Sequence>
-      <Sequence from={F.loop} durationInFrames={30}>
-        <Audio src={staticFile("ep05/sfx/1520-metallic-impact-with-whip.mp3")} volume={0.13} />
+      <Sequence from={F.risk} durationInFrames={24}>
+        <Audio src={staticFile("ep05/sfx/1520-metallic-impact-with-whip.mp3")} volume={0.12} />
+      </Sequence>
+      <Sequence from={segF0(8)} durationInFrames={16}>
+        <Audio src={staticFile("ep05/sfx/1097-turning-the-newspaper-big-page.mp3")} volume={0.12} />
+      </Sequence>
+      <Sequence from={segF0(9)} durationInFrames={34}>
+        <Audio src={staticFile("ep05/sfx/1372-old-typewriter-typing.mp3")} volume={0.07} />
+      </Sequence>
+      <Sequence from={segF0(10)} durationInFrames={20}>
+        <Audio src={staticFile("ep05/sfx/2295-pulsating-bass-transition.mp3")} volume={0.08} />
+      </Sequence>
+      <Sequence from={segF0(10) + 23} durationInFrames={14}>
+        <Audio src={staticFile("ep05/sfx/2368-signing-on-a-paper.mp3")} volume={0.09} />
+      </Sequence>
+      <Sequence from={segF0(11)} durationInFrames={22}>
+        <Audio src={staticFile("ep05/sfx/1359-marimba-ringtone.mp3")} volume={0.09} />
+      </Sequence>
+      <Sequence from={segF0(11) + 35} durationInFrames={18}>
+        <Audio src={staticFile("ep05/sfx/myinstants_vine_boom.mp3")} volume={0.11} />
+      </Sequence>
+      <Sequence from={F.solusi} durationInFrames={24}>
+        <Audio src={staticFile("ep05/sfx/1523-heavy-sliding-door.mp3")} volume={0.12} />
+      </Sequence>
+      <Sequence from={F.cabut} durationInFrames={12}>
+        <Audio src={staticFile("ep05/sfx/2925-soap-bubble-sound.mp3")} volume={0.12} />
+      </Sequence>
+      <Sequence from={F.jagaAktif} durationInFrames={14}>
+        <Audio src={staticFile("ep05/sfx/1791-cooking-bell-ding.mp3")} volume={0.11} />
+      </Sequence>
+      <Sequence from={F.jagaAktif + 28} durationInFrames={12}>
+        <Audio src={staticFile("ep05/sfx/1104-page-turn-single.mp3")} volume={0.1} />
+      </Sequence>
+      <Sequence from={F.loop} durationInFrames={24}>
+        <Audio src={staticFile("ep05/sfx/1088-tape-rewind-cinematic-transition.mp3")} volume={0.13} />
+      </Sequence>
+      <Sequence from={F.loop + 12} durationInFrames={18}>
+        <Audio src={staticFile("ep05/sfx/2908-movie-trailer-epic-impact.mp3")} volume={0.12} />
       </Sequence>
 
       <CameraRigEp04
