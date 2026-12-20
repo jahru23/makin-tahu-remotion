@@ -394,6 +394,9 @@ export const MakinTahuEp05NomorHangus: React.FC<{ readonly assetScale?: number }
       <Sequence from={F.hostStop} durationInFrames={38}>
         <Audio src={staticFile("ep05/sfx/559-horror-deep-drum-heartbeat.mp3")} volume={0.14} />
       </Sequence>
+      <Sequence from={segF0(3) + 17} durationInFrames={10}>
+        <Audio src={staticFile("ep05/sfx/911-interface-hint-notification.mp3")} volume={0.14} />
+      </Sequence>
       <Sequence from={F.siklus} durationInFrames={24}>
         <Audio src={staticFile("ep05/sfx/1465-vacuum-swoosh-transition.mp3")} volume={0.20} />
       </Sequence>
@@ -403,11 +406,11 @@ export const MakinTahuEp05NomorHangus: React.FC<{ readonly assetScale?: number }
       <Sequence from={segF0(5)} durationInFrames={14}>
         <Audio src={staticFile("ep05/sfx/3005-explainer-video-pops-whoosh-light-pop.mp3")} volume={0.17} />
       </Sequence>
-      <Sequence from={segF0(5) + 39} durationInFrames={14}>
-        <Audio src={staticFile("ep05/sfx/1110-click-error.mp3")} volume={0.16} />
+      <Sequence from={segF0(5) + 39} durationInFrames={16}>
+        <Audio src={staticFile("ep05/sfx/2964-system-beep-buzzer-fail.mp3")} volume={0.15} />
       </Sequence>
       <Sequence from={segF0(5) + 75} durationInFrames={18}>
-        <Audio src={staticFile("ep05/sfx/2942-system-break.mp3")} volume={0.18} />
+        <Audio src={staticFile("ep05/sfx/759-glass-break-with-hammer-thud.mp3")} volume={0.12} />
       </Sequence>
       <Sequence from={segF0(6)} durationInFrames={20}>
         <Audio src={staticFile("ep05/sfx/myinstants_cha_ching.mp3")} volume={0.17} />
@@ -424,11 +427,14 @@ export const MakinTahuEp05NomorHangus: React.FC<{ readonly assetScale?: number }
       <Sequence from={segF0(9)} durationInFrames={34}>
         <Audio src={staticFile("ep05/sfx/1372-old-typewriter-typing.mp3")} volume={0.10} />
       </Sequence>
+      <Sequence from={segF0(9) + 66} durationInFrames={10}>
+        <Audio src={staticFile("ep05/sfx/911-interface-hint-notification.mp3")} volume={0.14} />
+      </Sequence>
       <Sequence from={segF0(10)} durationInFrames={20}>
         <Audio src={staticFile("ep05/sfx/2295-pulsating-bass-transition.mp3")} volume={0.10} />
       </Sequence>
-      <Sequence from={segF0(10) + 23} durationInFrames={14}>
-        <Audio src={staticFile("ep05/sfx/2368-signing-on-a-paper.mp3")} volume={0.13} />
+      <Sequence from={segF0(10) + 23} durationInFrames={22}>
+        <Audio src={staticFile("ep05/sfx/471-sad-game-over-trombone.mp3")} volume={0.13} />
       </Sequence>
       <Sequence from={segF0(11)} durationInFrames={22}>
         <Audio src={staticFile("ep05/sfx/1359-marimba-ringtone.mp3")} volume={0.13} />
@@ -438,6 +444,9 @@ export const MakinTahuEp05NomorHangus: React.FC<{ readonly assetScale?: number }
       </Sequence>
       <Sequence from={F.solusi} durationInFrames={24}>
         <Audio src={staticFile("ep05/sfx/1523-heavy-sliding-door.mp3")} volume={0.16} />
+      </Sequence>
+      <Sequence from={F.solusi + 8} durationInFrames={10}>
+        <Audio src={staticFile("ep05/sfx/1430-camera-shutter-hard-click.mp3")} volume={0.13} />
       </Sequence>
       <Sequence from={F.cabut} durationInFrames={12}>
         <Audio src={staticFile("ep05/sfx/2925-soap-bubble-sound.mp3")} volume={0.17} />
@@ -453,6 +462,9 @@ export const MakinTahuEp05NomorHangus: React.FC<{ readonly assetScale?: number }
       </Sequence>
       <Sequence from={F.loop + 12} durationInFrames={18}>
         <Audio src={staticFile("ep05/sfx/2908-movie-trailer-epic-impact.mp3")} volume={0.16} />
+      </Sequence>
+      <Sequence from={segF0(15) + 29} durationInFrames={16}>
+        <Audio src={staticFile("ep05/sfx/571-fail-drum-and-bells.mp3")} volume={0.12} />
       </Sequence>
 
       <CameraRigEp04
@@ -556,13 +568,13 @@ export const MakinTahuEp05NomorHangus: React.FC<{ readonly assetScale?: number }
               fxOffsetX={-160}
             />
           )}
-          {frame >= F.risk + 12 && frame < F.pinjol && (
+          {frame >= F.risk + 10 && frame < F.pinjol && (
             <div key="s3-news01" style={{ position: "absolute", left: 140, top: 300, zIndex: 28 }}>
               <NewsClippingCard
                 src={staticFile("ep05/news/news_01_telkomsel.png")}
                 width={800}
                 rotate={-1.2}
-                popFrame={F.risk + 12}
+                popFrame={F.risk + 10}
                 monoFont={courierFont}
                 sourceCaption="SUMBER: TELKOMSEL RESMI • JAGA MASA AKTIF KARTU"
                 highlights={[
@@ -574,10 +586,10 @@ export const MakinTahuEp05NomorHangus: React.FC<{ readonly assetScale?: number }
             </div>
           )}
           {frame >= F.pinjol && (
-            <div key="s3-news03" style={{ position: "absolute", left: 150, top: 300, zIndex: 28 }}>
+            <div key="s3-news03" style={{ position: "absolute", left: 190, top: 230, zIndex: 28 }}>
               <NewsClippingCard
                 src={staticFile("ep05/news/news_03_kompas_pinjol.png")}
-                width={760}
+                width={700}
                 rotate={-1.5}
                 popFrame={F.pinjol}
                 monoFont={courierFont}
