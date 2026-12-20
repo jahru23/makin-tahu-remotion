@@ -133,6 +133,8 @@ const CAMERA_KEYFRAMES: readonly CameraKeyframe[] = [
   { frame: F.tenggang, x: 2420, y: 1100, zoom: 1.12, rotate: 0.4, easing: Easing.inOut(Easing.cubic) },
   { frame: F.tenggang + 34, x: 2620, y: 1100, zoom: 1.15, rotate: 0.2, easing: Easing.inOut(Easing.cubic) },
   { frame: F.jualLagi, x: 2700, y: 1100, zoom: 1.05, rotate: 0.0, easing: Easing.inOut(Easing.sin) },
+  { frame: F.jualLagi + 26, x: 2700, y: 1100, zoom: 1.14, rotate: 0.0, easing: Easing.out(Easing.cubic) },
+  { frame: F.jualLagi + 40, x: 2700, y: 1100, zoom: 1.06, rotate: 0.0, easing: Easing.inOut(Easing.sin) },
   { frame: segF1(6), x: 2700, y: 1100, zoom: 1.04, rotate: 0.0, easing: Easing.inOut(Easing.sin) },
   // Whip -> S3 risiko (kartu Telkomsel macro)
   { frame: F.risk, x: 3580, y: 1100, zoom: 0.78, rotate: -3.8, easing: Easing.in(Easing.quad) },
@@ -157,6 +159,7 @@ const CAMERA_KEYFRAMES: readonly CameraKeyframe[] = [
 
 const CAMERA_SHAKES: readonly CameraShake[] = [
   { frame: F.hostStop, duration: 8, intensity: 14 },
+  { frame: segF0(5) + 75, duration: 7, intensity: 10 },
   { frame: F.pinjol, duration: 10, intensity: 18 },
   { frame: F.loop, duration: 10, intensity: 16 },
 ];
@@ -328,6 +331,23 @@ const KineticSubtitle: React.FC = () => {
   );
 };
 
+const FLASH_FRAMES: readonly number[] = [F.siklus + 11, F.risk + 11, F.solusi + 11, F.loop + 12];
+
+const WhipFlash: React.FC = () => {
+  const frame = useCurrentFrame();
+  let opacity = 0;
+  for (const ff of FLASH_FRAMES) {
+    const d = frame - ff;
+    if (d >= 0 && d < 4) opacity = Math.max(opacity, 0.5 * (1 - d / 4));
+  }
+  if (opacity <= 0) return null;
+  return (
+    <AbsoluteFill
+      style={{ backgroundColor: "#FFFDF4", opacity, pointerEvents: "none" }}
+    />
+  );
+};
+
 export const MakinTahuEp05NomorHangus: React.FC<{ readonly assetScale?: number }> = ({
   assetScale = 0.5,
 }) => {
@@ -385,6 +405,9 @@ export const MakinTahuEp05NomorHangus: React.FC<{ readonly assetScale?: number }
       <Sequence from={segF0(1)} durationInFrames={12}>
         <Audio src={staticFile("ep05/sfx/2365-electric-pop.mp3")} volume={0.18} />
       </Sequence>
+      <Sequence from={segF0(1)} durationInFrames={14}>
+        <Audio src={staticFile("ep05/sfx/1022-cinematic-sci-fi-glitch.mp3")} volume={0.14} />
+      </Sequence>
       <Sequence from={segF0(2)} durationInFrames={12}>
         <Audio src={staticFile("ep05/sfx/1116-single-classic-click.mp3")} volume={0.16} />
       </Sequence>
@@ -412,6 +435,9 @@ export const MakinTahuEp05NomorHangus: React.FC<{ readonly assetScale?: number }
       <Sequence from={segF0(5) + 75} durationInFrames={18}>
         <Audio src={staticFile("ep05/sfx/759-glass-break-with-hammer-thud.mp3")} volume={0.12} />
       </Sequence>
+      <Sequence from={segF0(5) + 75} durationInFrames={16}>
+        <Audio src={staticFile("ep05/sfx/549-deep-cinematic-subtle-drum-impact.mp3")} volume={0.12} />
+      </Sequence>
       <Sequence from={segF0(6)} durationInFrames={20}>
         <Audio src={staticFile("ep05/sfx/myinstants_cha_ching.mp3")} volume={0.17} />
       </Sequence>
@@ -420,6 +446,9 @@ export const MakinTahuEp05NomorHangus: React.FC<{ readonly assetScale?: number }
       </Sequence>
       <Sequence from={F.risk} durationInFrames={24}>
         <Audio src={staticFile("ep05/sfx/1520-metallic-impact-with-whip.mp3")} volume={0.13} />
+      </Sequence>
+      <Sequence from={segF0(7) + 6} durationInFrames={14}>
+        <Audio src={staticFile("ep05/sfx/674-cartoon-suspense.mp3")} volume={0.12} />
       </Sequence>
       <Sequence from={segF0(8)} durationInFrames={16}>
         <Audio src={staticFile("ep05/sfx/1097-turning-the-newspaper-big-page.mp3")} volume={0.16} />
@@ -435,6 +464,9 @@ export const MakinTahuEp05NomorHangus: React.FC<{ readonly assetScale?: number }
       </Sequence>
       <Sequence from={segF0(10) + 23} durationInFrames={22}>
         <Audio src={staticFile("ep05/sfx/471-sad-game-over-trombone.mp3")} volume={0.13} />
+      </Sequence>
+      <Sequence from={segF0(11) - 10} durationInFrames={12}>
+        <Audio src={staticFile("ep05/sfx/790-cinematic-trailer-riser.mp3")} volume={0.13} />
       </Sequence>
       <Sequence from={segF0(11)} durationInFrames={22}>
         <Audio src={staticFile("ep05/sfx/1359-marimba-ringtone.mp3")} volume={0.13} />
@@ -590,7 +622,7 @@ export const MakinTahuEp05NomorHangus: React.FC<{ readonly assetScale?: number }
               <NewsClippingCard
                 src={staticFile("ep05/news/news_03_kompas_pinjol.png")}
                 width={700}
-                rotate={-1.5}
+                rotate={-4.5}
                 popFrame={F.pinjol}
                 monoFont={courierFont}
                 sourceCaption="SUMBER: KOMPAS.COM • 20 SEPTEMBER 2023"
@@ -683,6 +715,7 @@ export const MakinTahuEp05NomorHangus: React.FC<{ readonly assetScale?: number }
           pointerEvents: "none",
         }}
       />
+      <WhipFlash />
       <KineticSubtitle />
     </AbsoluteFill>
   );
