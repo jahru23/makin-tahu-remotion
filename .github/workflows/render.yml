@@ -12,6 +12,7 @@ on:
         default: MakinTahuEp04JuiceJacking
         type: choice
         options:
+          - MakinTahuEp05NomorHangus
           - MakinTahuEp04JuiceJacking
           - MakinTahuEp03DeBeers
       asset_scale:
